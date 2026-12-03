@@ -66,6 +66,16 @@ class TestCoolname(TestCase):
         self.assertGreater(len(name), 10)
         self.assertIn('-', name)
 
+    def test_single_word(self):
+        name = coolname.generate(1)
+        self.assertEqual(len(name), 1)
+        self.assertEqual(coolname.generate_slug(1).count('-'), 0)
+        self.assertGreater(coolname.get_combinations_count(1), 400)
+
+    def test_default_never_returns_single_word(self):
+        for _ in range(1000):
+            self.assertGreater(len(coolname.generate()), 1)
+
     def test_combinations(self):
         combinations_2 = 10**5
         combinations_3 = 10**8

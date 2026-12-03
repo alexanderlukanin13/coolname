@@ -129,7 +129,7 @@ class RandomGenerator:
         """
         Generates and returns random name as a list of strings.
 
-        :param pattern: In the default generator, can be 2, 3, 4.
+        :param pattern: In the default generator, can be 1, 2, 3, 4.
             In a custom generator, can be any list with ``"generator": true``.
         """
         lst = self._lists[pattern]
@@ -151,7 +151,7 @@ class RandomGenerator:
         """
         Generates and returns random name as a slug.
 
-        :param pattern: In the default generator, can be 2, 3, 4.
+        :param pattern: In the default generator, can be 1, 2, 3, 4.
             In a custom generator, can be any list with ``"generator": true``.
         """
         return '-'.join(self.generate(pattern))

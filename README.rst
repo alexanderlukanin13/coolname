@@ -39,10 +39,12 @@ Features
         >>> ''.join(x.capitalize() for x in generate())
         'CalmRefreshingTerrierOfAttraction'
 
-* Generate names of specific length: 2, 3 or 4 words.
+* Generate names of specific length: 1, 2, 3 or 4 words.
 
     .. code-block:: python
 
+        >>> generate_slug(1)
+        'axolotl'
         >>> generate_slug(2)
         'mottled-crab'
         >>> generate_slug(3)
@@ -50,7 +52,8 @@ Features
         >>> generate_slug(4)
         'military-diamond-tuatara-of-endeavor'
 
-    *Note: without argument, it returns a random length, but probability of 4‑word name is much higher.*
+    *Note: without argument, it returns a random length from 2 to 4, but probability of 4‑word name is much higher.*
+    *There are only a few hundred one-word names, so they are returned only if you ask for them.*
     *Prepositions and articles (of, from, the) are not counted as words.*
 
 * Use in command line:

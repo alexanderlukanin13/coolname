@@ -8,6 +8,12 @@
         "word_regex": "[a-z]+",
         "max_slug_length": 50
     },
+    "1": {
+        "comment": "One word, not included in 'all'",
+        "type": "nested",
+        "lists": ["subj"],
+        "generator": true
+    },
     "2": {
         "comment": "Two words (may also contain prepositions)",
         "type": "nested",
