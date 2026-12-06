@@ -34,3 +34,23 @@ where = ["src"]
 
 [tool.setuptools_scm]
 version_file = "src/coolname/_version.py"
+
+[tool.ruff]
+line-length = 119
+target-version = "py311"
+exclude = [
+    "src/coolname/__init__.py",
+    "src/coolname/data/__init__.py",
+    "tests",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "W",
+]
+ignore = [
+    "E302",
+    "E305",
+]

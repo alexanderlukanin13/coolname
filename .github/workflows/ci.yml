@@ -69,23 +69,7 @@ jobs:
 
   lints:
     runs-on: ubuntu-latest
-    name: flake8 Lints
-    steps:
-      - uses: actions/checkout@v5
-
-      - name: Set up Python environment
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.15'
-
-      - name: Run flake8
-        uses: py-actions/flake8@v2
-        with:
-          path: "src/coolname"
-
-  mypy_check:
-    runs-on: ubuntu-latest
-    name: mypy
+    name: mypy and ruff
     steps:
       - uses: actions/checkout@v5
 
@@ -97,5 +81,5 @@ jobs:
       - name: Install tox
         run: pip install tox-uv==1.37.11
 
-      - name: Run mypy
-        run: tox -e mypy
+      - name: Run mypy and ruff
+        run: tox -e mypy -e ruff
