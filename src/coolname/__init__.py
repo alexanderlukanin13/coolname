@@ -275,9 +275,13 @@ class RandomGenerator:
 def _create_default_generator() -> RandomGenerator:
     data_dir = os.getenv('COOLNAME_DATA_DIR')
     data_module = os.getenv('COOLNAME_DATA_MODULE')
+    no_check = False
     if not data_dir and not data_module:
         data_dir = op.join(op.dirname(op.abspath(__file__)), 'data')
         data_module = 'coolname.data'  # used when imported from egg; consumes more memory
+        no_check = True  # default config, by default
+    elif data_module and data_module.startswith('coolname.data'):  # pragma: no cover (see below)
+        no_check = True  # default config, explicitly as a module
     if data_dir and op.isdir(data_dir):
         from coolname.loader import load_config
         config = load_config(data_dir)
@@ -286,7 +290,13 @@ def _create_default_generator() -> RandomGenerator:
         config = importlib.import_module(data_module).config
     else:  # pragma: no cover
         raise ImportError('Configure valid COOLNAME_DATA_DIR and/or COOLNAME_DATA_MODULE')
-    config['all']['__nocheck'] = True
+    # NOTE: Safety check is only disabled in default config, which is well-tested.
+    # It provides a tiny (~1 ms) improvement at start-up.
+    # DO NOT use it in custom config json, unless optimization really matters, and you understand the risks.
+    # It is intentionally not used in default config json, so that nobody copies it by accident.
+    # Consider it undocumented API.
+    if no_check:
+        config['all']['__nocheck'] = True
     return RandomGenerator(config)
 
 
