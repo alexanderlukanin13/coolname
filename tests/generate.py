@@ -12,8 +12,8 @@ from coolname import generate_slug  # noqa
 
 
 def main(argv):
-    if sys.version_info[:2] < (3, 10):
-        sys.stderr.write('This script requires Python 3.10+\n')
+    if sys.version_info[:2] < (3, 11):
+        sys.stderr.write('This script requires Python 3.11+\n')
         return 1
     parser = argparse.ArgumentParser(description='Generate slug to stdout')
     parser.add_argument('length', default=None, nargs='?', type=int, help='Number of words')

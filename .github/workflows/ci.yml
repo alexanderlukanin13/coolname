@@ -19,27 +19,27 @@ jobs:
       fail-fast: false
       matrix:
         python-version:
-          - "3.10"
           - "3.11"
           - "3.12"
           - "3.13"
           - "3.14"
+          - "3.15"
         python-interpreter:
           - python
           - pypy
         exclude:
-          - python-version: "3.12"
-            python-interpreter: pypy
           - python-version: "3.13"
             python-interpreter: pypy
           - python-version: "3.14"
+            python-interpreter: pypy
+          - python-version: "3.15"
             python-interpreter: pypy
 
     steps:
       - uses: actions/checkout@v5
 
       - name: Install tox and any other packages
-        run: pip install tox
+        run: pip install tox-uv==1.37.11
 
       - name: Run tox
         run: tox -e py
@@ -54,7 +54,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.14'
+          python-version: '3.15'
 
       - name: Install coveralls
         run: pip3 install --upgrade tox coveralls
@@ -76,7 +76,7 @@ jobs:
       - name: Set up Python environment
         uses: actions/setup-python@v6
         with:
-          python-version: '3.14'
+          python-version: '3.15'
 
       - name: Run flake8
         uses: py-actions/flake8@v2
@@ -92,10 +92,10 @@ jobs:
       - name: Set up Python environment
         uses: actions/setup-python@v6
         with:
-          python-version: '3.14'
+          python-version: '3.15'
 
       - name: Install tox
-        run: pip install tox
+        run: pip install tox-uv==1.37.11
 
       - name: Run mypy
         run: tox -e mypy

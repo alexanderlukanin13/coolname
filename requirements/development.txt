@@ -2,7 +2,8 @@
 -r test.txt
 -r mypy.txt
 
-tox==4.44.0
+tox==4.67.21
+tox-uv==1.37.11
 PyYAML==6.0.3
 flake8==7.3.0
 build==1.4.0
