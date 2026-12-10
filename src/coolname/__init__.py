@@ -125,6 +125,13 @@ class RandomGenerator:
             self._random = random
             self._randrange = random.randrange
 
+    def _get_list(self, pattern: str | int | None) -> types.ListLike:
+        try:
+            return self._lists[pattern]
+        except KeyError:
+            patterns = ', '.join(sorted(repr(x) for x in self._lists if x is not None))
+            raise ValueError(f'Invalid pattern {pattern!r}, expected one of: {patterns}') from None
+
     def generate(self, pattern: str | int | None = None) -> list[str]:
         """
         Generates and returns random name as a list of strings.
@@ -132,7 +139,7 @@ class RandomGenerator:
         :param pattern: In the default generator, can be 2, 3, 4.
             In a custom generator, can be any list with ``"generator": true``.
         """
-        lst = self._lists[pattern]
+        lst = self._get_list(pattern)
         while True:
             result = lst[self._randrange(lst.length)]
             # 1. Check that there are no duplicates
@@ -167,8 +174,7 @@ class RandomGenerator:
         :param pattern: Return the number of combinations for the given
             pattern only.
         """
-        lst = self._lists[pattern]
-        return lst.length
+        return self._get_list(pattern).length
 
     def write(self,
               stream: typing.TextIO,
@@ -200,8 +206,8 @@ class RandomGenerator:
         if isinstance(indent, int):
             indent = ' ' * indent
         stream.write(f'{self.__class__.__qualname__}\n')
-        self._lists[pattern].write(stream, indent=indent, base_indent=indent,
-                                   max_items=max_items, ids=ids)  # noqa
+        self._get_list(pattern).write(stream, indent=indent, base_indent=indent,
+                                      max_items=max_items, ids=ids)  # noqa
 
     def render(self,
                pattern: str | int | None = None, *,

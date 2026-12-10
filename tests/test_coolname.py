@@ -83,6 +83,12 @@ class TestCoolname(TestCase):
                          coolname.get_combinations_count(4),
                          coolname.get_combinations_count())
 
+    def test_invalid_pattern(self):
+        with self.assertRaisesRegex(ValueError, 'Invalid pattern 1, expected one of: 2, 3, 4'):
+            coolname.generate(1)
+        with self.assertRaisesRegex(ValueError, "Invalid pattern 'x', expected one of: 2, 3, 4"):
+            coolname.get_combinations_count('x')
+
     @patch('os.path.isdir', return_value=False)
     @patch('os.path.isfile', return_value=False)
     def test_create_from_file_not_found(self, *args):
